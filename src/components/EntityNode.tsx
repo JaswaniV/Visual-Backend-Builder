@@ -24,7 +24,7 @@ export default function EntityNode({ id, data, selected }: NodeProps<EntityData>
       background: 'var(--bg-panel)',
       border: `1px solid ${selected ? 'var(--accent-primary)' : 'var(--grid-line)'}`,
       borderRadius: '4px',
-      minWidth: '200px',
+      minWidth: '220px',
       fontFamily: 'var(--font-mono)',
       color: 'var(--text-primary)',
       boxShadow: selected ? '0 0 0 1px var(--accent-primary)' : 'none',
@@ -68,11 +68,20 @@ export default function EntityNode({ id, data, selected }: NodeProps<EntityData>
             {data.name}
           </div>
         )}
-        <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>ID: {id}</div>
+        <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>ID: {id.slice(-4)}</div>
       </div>
       
-      <div style={{ padding: '12px' }}>
-        <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>No fields yet</div>
+      <div style={{ padding: '8px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        {data.fields.length === 0 ? (
+          <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontStyle: 'italic' }}>No fields</div>
+        ) : (
+          data.fields.map(field => (
+            <div key={field.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+              <span>{field.name}</span>
+              <span style={{ color: 'var(--accent-primary)' }}>{field.type}</span>
+            </div>
+          ))
+        )}
       </div>
       
       <Handle type="source" position={Position.Bottom} style={{ background: 'var(--accent-secondary)' }} />
