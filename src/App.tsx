@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
-import { ReactFlow, Background, useNodesState, useEdgesState, addEdge, Connection, Edge } from '@xyflow/react';
+import { ReactFlow, Background, useNodesState, useEdgesState, addEdge, type Connection, type Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import EntityNode from './components/EntityNode';
 
