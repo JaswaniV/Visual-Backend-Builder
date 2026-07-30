@@ -19,6 +19,33 @@ export default function EntityNode({ id, data, selected }: NodeProps<EntityData>
     );
   };
 
+  const addField = () => {
+    setNodes((nds) =>
+      nds.map((node) => {
+        if (node.id === id) {
+          const newField = {
+            id: Date.now().toString(),
+            name: `field${node.data.fields.length + 1}`,
+            type: 'String' as const
+          };
+          return { ...node, data: { ...node.data, fields: [...node.data.fields, newField] } };
+        }
+        return node;
+      })
+    );
+  };
+
+  const removeField = (fieldId: string) => {
+    setNodes((nds) =>
+      nds.map((node) => {
+        if (node.id === id) {
+          return { ...node, data: { ...node.data, fields: node.data.fields.filter(f => f.id !== fieldId) } };
+        }
+        return node;
+      })
+    );
+  };
+
   return (
     <div style={{
       background: 'var(--bg-panel)',
@@ -76,12 +103,42 @@ export default function EntityNode({ id, data, selected }: NodeProps<EntityData>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontStyle: 'italic' }}>No fields</div>
         ) : (
           data.fields.map(field => (
-            <div key={field.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+            <div key={field.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px' }}>
               <span>{field.name}</span>
-              <span style={{ color: 'var(--accent-primary)' }}>{field.type}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ color: 'var(--accent-primary)' }}>{field.type}</span>
+                <button 
+                  onClick={() => removeField(field.id)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--text-secondary)',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    padding: 0
+                  }}
+                  title="Remove field"
+                >
+                  ✕
+                </button>
+              </div>
             </div>
           ))
         )}
+        <button 
+          onClick={addField}
+          style={{
+            marginTop: '4px',
+            background: 'var(--bg-dark)',
+            border: '1px dashed var(--grid-line)',
+            color: 'var(--text-secondary)',
+            padding: '4px',
+            fontSize: '12px',
+            borderRadius: '2px'
+          }}
+        >
+          + Add Field
+        </button>
       </div>
       
       <Handle type="source" position={Position.Bottom} style={{ background: 'var(--accent-secondary)' }} />
