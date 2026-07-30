@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Handle, Position, NodeProps, useReactFlow } from '@xyflow/react';
-import { EntityData, FieldType } from '../types';
+import type { EntityData, FieldType } from '../types';
 
 const FIELD_TYPES: FieldType[] = ['String', 'Integer', 'Long', 'Boolean', 'Date', 'Double'];
 
