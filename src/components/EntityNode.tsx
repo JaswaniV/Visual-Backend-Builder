@@ -1,8 +1,24 @@
-import React from 'react';
-import { Handle, Position, NodeProps } from '@xyflow/react';
+import React, { useState } from 'react';
+import { Handle, Position, NodeProps, useReactFlow } from '@xyflow/react';
 import { EntityData } from '../types';
 
 export default function EntityNode({ id, data, selected }: NodeProps<EntityData>) {
+  const { setNodes } = useReactFlow();
+  const [isEditing, setIsEditing] = useState(false);
+  const [nameInput, setNameInput] = useState(data.name);
+
+  const handleNameSave = () => {
+    setIsEditing(false);
+    setNodes((nds) => 
+      nds.map((node) => {
+        if (node.id === id) {
+          return { ...node, data: { ...node.data, name: nameInput } };
+        }
+        return node;
+      })
+    );
+  };
+
   return (
     <div style={{
       background: 'var(--bg-panel)',
@@ -15,8 +31,43 @@ export default function EntityNode({ id, data, selected }: NodeProps<EntityData>
     }}>
       <Handle type="target" position={Position.Top} style={{ background: 'var(--accent-secondary)' }} />
       
-      <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--grid-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#2A2928', borderTopLeftRadius: '3px', borderTopRightRadius: '3px' }}>
-        <div style={{ fontWeight: 'bold', fontSize: '14px' }}>{data.name}</div>
+      <div style={{ 
+        padding: '8px 12px', 
+        borderBottom: '1px solid var(--grid-line)', 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        alignItems: 'center', 
+        backgroundColor: '#2A2928', 
+        borderTopLeftRadius: '3px', 
+        borderTopRightRadius: '3px' 
+      }}>
+        {isEditing ? (
+          <input 
+            autoFocus
+            value={nameInput}
+            onChange={(e) => setNameInput(e.target.value)}
+            onBlur={handleNameSave}
+            onKeyDown={(e) => e.key === 'Enter' && handleNameSave()}
+            style={{
+              background: 'var(--bg-dark)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--accent-primary)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '14px',
+              padding: '2px 4px',
+              width: '120px',
+              outline: 'none'
+            }}
+          />
+        ) : (
+          <div 
+            style={{ fontWeight: 'bold', fontSize: '14px', cursor: 'pointer' }}
+            onDoubleClick={() => setIsEditing(true)}
+            title="Double click to rename"
+          >
+            {data.name}
+          </div>
+        )}
         <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>ID: {id}</div>
       </div>
       
