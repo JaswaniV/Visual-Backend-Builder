@@ -65,6 +65,12 @@ export default function EntityNode({ id, data, selected }: NodeProps<EntityData>
     );
   };
 
+  const removeEntity = () => {
+    if (window.confirm('Are you sure you want to delete this entity?')) {
+      setNodes((nds) => nds.filter((node) => node.id !== id));
+    }
+  };
+
   return (
     <div style={{
       background: 'var(--bg-panel)',
@@ -114,7 +120,23 @@ export default function EntityNode({ id, data, selected }: NodeProps<EntityData>
             {data.name}
           </div>
         )}
-        <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>ID: {id.slice(-4)}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>ID: {id.slice(-4)}</div>
+          <button 
+            onClick={removeEntity}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: 'var(--text-secondary)',
+              cursor: 'pointer',
+              fontSize: '12px',
+              padding: 0
+            }}
+            title="Delete entity"
+          >
+            ✕
+          </button>
+        </div>
       </div>
       
       <div style={{ padding: '8px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
